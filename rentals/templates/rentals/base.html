@@ -1,0 +1,85 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Rental</title>
+
+    <link rel="stylesheet" href="{% static 'rentals/style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #111;
+            color: #eee;
+        }
+
+        a {
+            color: #4da6ff;
+            text-decoration: none;
+        }
+
+        .nav {
+            margin-bottom: 30px;
+        }
+
+        .nav a {
+            margin-right: 20px;
+        }
+
+        .movie-card {
+            border: 1px solid #333;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: #4da6ff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #ff4d4d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav">
+        <a href="{% url 'movie_list' %}">All Movies</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_rentals' %}">My Rentals</a>
+            <a href="{% url 'logout' %}">
+                Logout ({{ user.username }})
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

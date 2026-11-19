@@ -1,0 +1,51 @@
+{% extends 'rentals/base.html' %}
+
+{% block content %}
+<h1>My Rentals</h1>
+
+<h2>Currently Rented</h2>
+{% if active_rentals %}
+<table>
+    <tr>
+        <th>Movie</th>
+        <th>Rented On</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    {% for rental in active_rentals %}
+    <tr>
+        <td>{{ rental.movie.title }}</td>
+        <td>{{ rental.rented_at|date:"M d, Y H:i" }}</td>
+        <td>${{ rental.rental_price }}</td>
+        <td>
+            <a href="{% url 'return_movie' rental.id %}" class="btn btn-danger">Return</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>You have no active rentals.</p>
+{% endif %}
+
+<h2>Rental History</h2>
+{% if rental_history %}
+<table>
+    <tr>
+        <th>Movie</th>
+        <th>Rented</th>
+        <th>Returned</th>
+        <th>Price</th>
+    </tr>
+    {% for rental in rental_history %}
+    <tr>
+        <td>{{ rental.movie.title }}</td>
+        <td>{{ rental.rented_at|date:"M d, Y" }}</td>
+        <td>{{ rental.returned_at|date:"M d, Y" }}</td>
+        <td>${{ rental.rental_price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>No previous rentals.</p>
+{% endif %}
+{% endblock %}

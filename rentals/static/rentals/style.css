@@ -1,0 +1,38 @@
+.search-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    padding: 10px;
+    min-width: 220px;
+    background: #202027;
+    color: white;
+    border: 1px solid #383842;
+    border-radius: 5px;
+}
+
+.search-filter-form select {
+    padding: 10px;
+    background: #202027;
+    color: white;
+    border: 1px solid #383842;
+    border-radius: 5px;
+}
+
+.search-filter-form button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.search-filter-form a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.search-filter-form a:hover {
+    color: #ed2638;
+}
