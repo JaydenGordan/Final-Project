@@ -1,0 +1,29 @@
+{% extends 'rentals/base.html' %}
+
+{% block content %}
+<h1>{{ movie.title }}</h1>
+<p><strong>Genre:</strong> {{ movie.genre }}</p>
+<p><strong>Year:</strong> {{ movie.release_year }}</p>
+<p><strong>Price:</strong> ${{ movie.price }}</p>
+
+<p>
+    {% if movie.stock > 0 %}
+        <strong style="color: lightgreen;">In Stock: {{ movie.stock }} copies</strong>
+    {% else %}
+        <strong style="color: #ff6b6b;">Out of Stock</strong>
+    {% endif %}
+</p>
+
+{% if user.is_authenticated %}
+    {% if movie.stock > 0 %}
+        <a href="{% url 'rent_movie' movie.pk %}" class="btn">Rent this movie</a>
+    {% else %}
+        <p>Sorry, this movie is currently out of stock.</p>
+    {% endif %}
+{% else %}
+    <p><a href="{% url 'login' %}">Login</a> to rent this movie.</p>
+{% endif %}
+
+<br><br>
+<a href="{% url 'movie_list' %}">← Back to catalog</a>
+{% endblock %}

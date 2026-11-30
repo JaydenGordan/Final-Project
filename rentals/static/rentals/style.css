@@ -1,0 +1,103 @@
+.search-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    padding: 10px;
+    min-width: 220px;
+    background: #202027;
+    color: white;
+    border: 1px solid #383842;
+    border-radius: 5px;
+}
+
+.search-filter-form select {
+    padding: 10px;
+    background: #202027;
+    color: white;
+    border: 1px solid #383842;
+    border-radius: 5px;
+}
+
+.search-filter-form button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.search-filter-form a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.search-filter-form a:hover {
+    color: #ed2638;
+}
+
+.movie-card {
+    width: 180px;
+    text-align: center;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.movie-card img:hover {
+    transform: scale(1.05);
+}
+
+.movie-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.movie-card h3 {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.nav-links,
+.nav-account {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-account span {
+    color: #eee;
+}
+
+.nav-account form {
+    margin: 0;
+}
+
+.nav-account button {
+    background: none;
+    border: none;
+    color: #4da3ff;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}

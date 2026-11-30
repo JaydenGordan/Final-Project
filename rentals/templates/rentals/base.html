@@ -1,0 +1,80 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Rental</title>
+
+    <link rel="stylesheet" href="{% static 'rentals/style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #111;
+            color: #eee;
+        }
+
+        a {
+            color: #4da6ff;
+            text-decoration: none;
+        }
+
+        .btn {
+            background: #4da6ff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #ff4d4d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav">
+        <div class="nav-links">
+            <a href="{% url 'movie_list' %}">All Movies</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_rentals' %}">My Rentals</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="nav-account">
+                <span>Welcome, {{ user.username }}</span>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
