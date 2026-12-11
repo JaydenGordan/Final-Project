@@ -1,29 +1,56 @@
+
 {% extends 'rentals/base.html' %}
 
 {% block content %}
+
 <h1>{{ movie.title }}</h1>
+
 <p><strong>Genre:</strong> {{ movie.genre }}</p>
 <p><strong>Year:</strong> {{ movie.release_year }}</p>
 <p><strong>Price:</strong> ${{ movie.price }}</p>
 
+<!-- Display the movie's available stock -->
 <p>
     {% if movie.stock > 0 %}
-        <strong style="color: lightgreen;">In Stock: {{ movie.stock }} copies</strong>
+        <strong style="color: lightgreen;">
+            In Stock: {{ movie.stock }} copies
+        </strong>
     {% else %}
-        <strong style="color: #ff6b6b;">Out of Stock</strong>
+        <strong style="color: #ff6b6b;">
+            Out of Stock
+        </strong>
     {% endif %}
 </p>
 
+<!-- Check whether the user is logged in -->
 {% if user.is_authenticated %}
-    {% if movie.stock > 0 %}
-        <a href="{% url 'rent_movie' movie.pk %}" class="btn">Rent this movie</a>
+
+    <!-- Check whether this user already rents this movie -->
+    {% if already_renting %}
+
+        <p class="rental-status">
+            You are currently renting this movie!
+        </p>
+
+    <!-- If not renting it, allow them to rent it if available -->
+    {% elif movie.stock > 0 %}
+
+        <a href="{% url 'rent_movie' movie.pk %}" class="btn">
+            Rent this movie
+        </a>
+
+    <!-- Display this if no copies are available -->
     {% else %}
-        <p>Sorry, this movie is currently out of stock.</p>
+
+        <p>Currently unavailable.</p>
+
     {% endif %}
-{% else %}
-    <p><a href="{% url 'login' %}">Login</a> to rent this movie.</p>
+
 {% endif %}
 
 <br><br>
+
+<!-- Link back to the movie catalog -->
 <a href="{% url 'movie_list' %}">← Back to catalog</a>
+
 {% endblock %}

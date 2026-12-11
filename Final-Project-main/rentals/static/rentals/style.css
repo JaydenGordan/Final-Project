@@ -101,3 +101,13 @@
     cursor: pointer;
     padding: 0;
 }
+
+/* Styles the message shown when a user already rented a movie. */
+.rental-status {
+    color: #198754;
+    background-color: #d1e7dd;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+}

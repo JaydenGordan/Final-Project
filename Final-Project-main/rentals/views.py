@@ -17,6 +17,8 @@ from django.utils import timezone
 # Imports the Movie, Rental, and UserProfile database models.
 from .models import Movie, Rental, UserProfile
 
+from .forms import RegistrationForm
+
 
 # Displays all movies and allows users to search and filter by genre.
 def movie_list(request):
@@ -51,18 +53,30 @@ def movie_list(request):
         'search_query': search_query
     })
 
-
 # Displays the details of one selected movie.
 def movie_detail(request, pk):
 
-    # Finds the movie using its database ID or displays a 404 error.
+    # Finds the selected movie using its database ID.
     movie = get_object_or_404(Movie, pk=pk)
 
-    # Sends the selected movie information to its detail webpage.
-    return render(request, 'rentals/movie_detail.html', {
-        'movie': movie
-    })
+    # Creates a variable to track whether the user is renting this movie.
+    already_renting = False
 
+    # Checks whether the user is logged into the website.
+    if request.user.is_authenticated:
+
+        # Checks whether the user has an active rental for this movie.
+        already_renting = Rental.objects.filter(
+            user=request.user,
+            movie=movie,
+            returned_at__isnull=True
+        ).exists()
+
+    # Sends the movie information and rental status to the webpage.
+    return render(request, 'rentals/movie_detail.html', {
+        'movie': movie,
+        'already_renting': already_renting
+    })
 
 # Allows logged-in users to rent a movie.
 @login_required
@@ -71,13 +85,22 @@ def rent_movie(request, pk):
     # Finds the movie the user wants to rent.
     movie = get_object_or_404(Movie, pk=pk)
 
-    # Checks whether any copies of the movie are available.
-    if movie.stock <= 0:
+    # Checks whether the user already has this movie rented.
+    existing_rental = Rental.objects.filter(
+        user=request.user,
+        movie=movie,
+        returned_at__isnull=True
+    ).exists()
 
-        # Returns the user to the movie page if no copies are available.
+    # Prevents the user from renting the same movie twice.
+    if existing_rental:
         return redirect('movie_detail', pk=pk)
 
-    # Creates a rental record connected to the logged-in user and movie.
+    # Checks whether any copies of the movie are available.
+    if movie.stock <= 0:
+        return redirect('movie_detail', pk=pk)
+
+    # Creates a new rental connected to the user and movie.
     Rental.objects.create(
         user=request.user,
         movie=movie,
@@ -92,7 +115,6 @@ def rent_movie(request, pk):
 
     # Sends the user to their rental page.
     return redirect('my_rentals')
-
 
 # Displays the logged-in user's active rentals and rental history.
 @login_required
@@ -146,40 +168,25 @@ def return_movie(request, rental_id):
     # Sends the user back to their rental page.
     return redirect('my_rentals')
 
-
-# Handles the creation of new user accounts.
 def register(request):
-
-    # Checks whether the user submitted the registration form.
+    # Check whether the user submitted the registration form.
     if request.method == 'POST':
+        form = RegistrationForm(request.POST)
 
-        # Collects the username and password entered into the form.
-        form = UserCreationForm(request.POST)
-
-        # Checks that the registration information is valid.
+        # Make sure all required information is valid.
         if form.is_valid():
-
-            # Creates and saves the new Django user account.
             user = form.save()
 
-            # Creates an additional profile connected to the new user.
-            UserProfile.objects.create(user=user)
-
-            # Automatically logs the new user into the website.
+            # Log the new user into their account.
             login(request, user)
 
-            # Redirects the newly registered user to the movie catalog.
             return redirect('movie_list')
 
     else:
-        # Creates an empty registration form for a new visitor.
-        form = UserCreationForm()
+        # Display an empty registration form.
+        form = RegistrationForm()
 
-    # Displays the registration page and passes it the form.
-    return render(request, 'rentals/register.html', {
-        'form': form
-    })
-
+    return render(request, 'rentals/register.html', {'form': form})
 
 # Displays account information for the currently logged-in user.
 @login_required
