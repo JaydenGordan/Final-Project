@@ -1,0 +1,51 @@
+ID,Movie Name,Genre,Year,Availability,Price
+1,The Dark Knight,Action,2008,Available,3.99
+2,Inception,Sci-Fi,2010,Available,3.99
+3,Interstellar,Sci-Fi,2014,Available,4.49
+4,The Avengers,Action,2012,Available,3.99
+5,Avengers Endgame,Action,2019,Available,4.99
+6,Spider-Man No Way Home,Action,2021,Available,4.49
+7,Black Panther,Action,2018,Available,3.99
+8,Iron Man,Action,2008,Available,2.99
+9,Top Gun Maverick,Action,2022,Available,4.99
+10,Mission Impossible Fallout,Action,2018,Available,3.99
+11,Jurassic Park,Adventure,1993,Available,2.99
+12,Jurassic World,Adventure,2015,Available,3.49
+13,Avatar,Sci-Fi,2009,Available,3.99
+14,Avatar The Way of Water,Sci-Fi,2022,Available,4.99
+15,Star Wars A New Hope,Sci-Fi,1977,Available,2.99
+16,The Matrix,Sci-Fi,1999,Available,2.99
+17,Back to the Future,Sci-Fi,1985,Available,2.49
+18,The Hunger Games,Adventure,2012,Available,3.49
+19,Harry Potter and the Sorcerers Stone,Fantasy,2001,Available,2.99
+20,The Lord of the Rings Fellowship of the Ring,Fantasy,2001,Available,3.49
+21,Toy Story,Animation,1995,Available,2.49
+22,Finding Nemo,Animation,2003,Available,2.49
+23,Inside Out,Animation,2015,Available,3.49
+24,Spider-Man Into the Spider-Verse,Animation,2018,Available,3.99
+25,The Incredibles,Animation,2004,Available,2.99
+26,Shrek,Animation,2001,Available,2.49
+27,Kung Fu Panda,Animation,2008,Available,2.99
+28,The Super Mario Bros Movie,Animation,2023,Available,4.49
+29,The Lion King,Animation,1994,Available,2.99
+30,Despicable Me,Animation,2010,Available,2.99
+31,Home Alone,Comedy,1990,Available,2.49
+32,The Hangover,Comedy,2009,Available,2.99
+33,Mean Girls,Comedy,2004,Available,2.49
+34,Legally Blonde,Comedy,2001,Available,2.49
+35,Groundhog Day,Comedy,1993,Available,2.49
+36,The Devil Wears Prada,Comedy,2006,Available,2.99
+37,The Conjuring,Horror,2013,Available,3.49
+38,IT,Horror,2017,Available,3.99
+39,A Quiet Place,Horror,2018,Available,3.49
+40,Get Out,Horror,2017,Available,3.49
+41,Scream,Horror,1996,Available,2.99
+42,Titanic,Romance,1997,Available,2.99
+43,The Notebook,Romance,2004,Available,2.49
+44,La La Land,Romance,2016,Available,3.49
+45,10 Things I Hate About You,Romance,1999,Available,2.49
+46,Forrest Gump,Drama,1994,Available,2.99
+47,The Shawshank Redemption,Drama,1994,Available,2.99
+48,Parasite,Thriller,2019,Available,3.99
+49,Everything Everywhere All at Once,Sci-Fi,2022,Available,4.49
+50,The Social Network,Drama,2010,Available,2.99
