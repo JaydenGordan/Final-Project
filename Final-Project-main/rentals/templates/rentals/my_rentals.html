@@ -1,51 +1,75 @@
+
 {% extends 'rentals/base.html' %}
 
 {% block content %}
+
 <h1>My Rentals</h1>
 
-<h2>Currently Rented</h2>
+<h2>Currently Renting</h2>
+
 {% if active_rentals %}
-<table>
-    <tr>
-        <th>Movie</th>
-        <th>Rented On</th>
-        <th>Price</th>
-        <th>Action</th>
-    </tr>
     {% for rental in active_rentals %}
-    <tr>
-        <td>{{ rental.movie.title }}</td>
-        <td>{{ rental.rented_at|date:"M d, Y H:i" }}</td>
-        <td>${{ rental.rental_price }}</td>
-        <td>
-            <a href="{% url 'return_movie' rental.id %}" class="btn btn-danger">Return</a>
-        </td>
-    </tr>
+
+        <div class="rental-card">
+
+            <!-- Display the movie poster -->
+            {% if rental.movie.poster_url %}
+                <img src="{{ rental.movie.poster_url }}"
+                     alt="{{ rental.movie.title }} poster"
+                     class="rental-poster">
+            {% endif %}
+
+            <div class="rental-info">
+                <h3>{{ rental.movie.title }}</h3>
+
+                <p>Genre: {{ rental.movie.genre }}</p>
+                <p>Year: {{ rental.movie.release_year }}</p>
+                <p>Rented on: {{ rental.rented_at|date:"M d, Y" }}</p>
+
+                <!-- Allow the user to return the movie -->
+                <a href="{% url 'return_movie' rental.id %}" class="btn">
+                    Return Movie
+                </a>
+            </div>
+
+        </div>
+
     {% endfor %}
-</table>
 {% else %}
-    <p>You have no active rentals.</p>
+    <p>You are not currently renting any movies.</p>
 {% endif %}
 
+
 <h2>Rental History</h2>
+
 {% if rental_history %}
-<table>
-    <tr>
-        <th>Movie</th>
-        <th>Rented</th>
-        <th>Returned</th>
-        <th>Price</th>
-    </tr>
     {% for rental in rental_history %}
-    <tr>
-        <td>{{ rental.movie.title }}</td>
-        <td>{{ rental.rented_at|date:"M d, Y" }}</td>
-        <td>{{ rental.returned_at|date:"M d, Y" }}</td>
-        <td>${{ rental.rental_price }}</td>
-    </tr>
+
+        <div class="rental-card">
+
+            <!-- Display the movie poster -->
+            {% if rental.movie.poster_url %}
+                <img src="{{ rental.movie.poster_url }}"
+                     alt="{{ rental.movie.title }} poster"
+                     class="rental-poster">
+            {% endif %}
+
+            <div class="rental-info">
+                <h3>{{ rental.movie.title }}</h3>
+
+                <p>Genre: {{ rental.movie.genre }}</p>
+                <p>Year: {{ rental.movie.release_year }}</p>
+                <p>Rented on: {{ rental.rented_at|date:"M d, Y" }}</p>
+                <p>Returned on: {{ rental.returned_at|date:"M d, Y" }}</p>
+
+                <p><strong>Returned</strong></p>
+            </div>
+
+        </div>
+
     {% endfor %}
-</table>
 {% else %}
-    <p>No previous rentals.</p>
+    <p>You have no rental history.</p>
 {% endif %}
+
 {% endblock %}
