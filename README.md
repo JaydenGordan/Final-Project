@@ -1,1 +1,20 @@
-# Final-Project
+Movie Rental System
+
+Description:
+A Django-based movie rental web application that allows users to browse, search and filter movies, create accounts, and manage rentals.
+
+Project Structure:
+The finalized Django application is located in the Final-Project-main/ directory within the repository. 
+
+Requirements:
+Python
+Django
+
+Setup:
+pip install django
+python manage.py migrate 
+python manage.py import_movies
+python manage.py update_posters
+
+Run:
+python manage.py runserver
